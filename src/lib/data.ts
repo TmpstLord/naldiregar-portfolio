@@ -68,7 +68,7 @@ export const featuredProjects: Project[] = [
     githubUrl: "https://github.com/TmpstLord/rusdi-waste-bank",
     featured: true,
     // Aktifkan (hapus //) setelah upload file ke public/projects/
-    // coverImage: "/projects/rusdi-cover.jpg",
+    coverImage: "/projects/Kodular.png",
     // gallery: [
     //   {
     //     src: "/projects/rusdi-app.jpg",

@@ -4,9 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 
 const groups = [
-  { dir: "backend", items: ["Laravel", "Express.js", "TypeScript"] },
+  { dir: "backend", items: ["PHP / Laravel", "Node / Express", "TypeScript"] },
   { dir: "database", items: ["MySQL", "Firebase"] },
-  { dir: "game", items: ["Unity DOTS", "Godot"] },
+  { dir: "game", items: ["Unity (DOTS)", "C#", "Godot / GDScript"] },
+  { dir: "tools", items: ["Git / GitHub", "Figma", "VS Code"] },
 ];
 
 const COMMAND = "tree stack/";
@@ -97,7 +98,7 @@ export default function StackTree() {
         </p>
 
         {/* Output Pohon Direktori */}
-        <div className="mt-8 grid gap-12 sm:grid-cols-3">
+        <div className="mt-8 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {indexedGroups.map((g) => (
             <div key={g.dir}>
               <motion.p
@@ -119,13 +120,13 @@ export default function StackTree() {
                     initial={reduce ? false : { opacity: 0 }}
                     animate={startStdout ? { opacity: 1 } : { opacity: 0 }}
                     transition={snapTransition(item.line)}
-                    className={`group relative flex items-center gap-3 py-2 text-xl text-[var(--rain)] transition-colors before:absolute before:-left-8 before:top-1/2 before:h-px before:w-6 before:bg-[var(--line)] after:absolute after:-left-8 after:top-0 after:w-px after:bg-[var(--line)] hover:text-[var(--bone)] ${
+                    className={`group relative flex items-center gap-3 py-2 text-lg text-[var(--rain)] transition-colors before:absolute before:-left-8 before:top-1/2 before:h-px before:w-6 before:bg-[var(--line)] after:absolute after:-left-8 after:top-0 after:w-px after:bg-[var(--line)] hover:text-[var(--bone)] ${
                       item.isLast ? "after:h-1/2" : "after:h-full"
                     }`}
                   >
                     <span
                       aria-hidden
-                      className="h-2 w-2 bg-transparent transition-colors group-hover:bg-[var(--bolt)]"
+                      className="h-2 w-2 shrink-0 bg-transparent transition-colors group-hover:bg-[var(--bolt)]"
                     />
                     {item.name}
                   </motion.li>
