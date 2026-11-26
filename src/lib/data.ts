@@ -69,16 +69,17 @@ export const featuredProjects: Project[] = [
     featured: true,
     // Aktifkan (hapus //) setelah upload file ke public/projects/
     coverImage: "/projects/Kodular.png",
-    // gallery: [
-    //   {
-    //     src: "/projects/rusdi-app.jpg",
-    //     caption: "Antarmuka aplikasi Android RUSDI (Kodular) untuk pencatatan setoran dan cek saldo nasabah.",
-    //   },
-    //   {
-    //     src: "/projects/rusdi-ledger.jpg",
-    //     caption: "Struktur tabel Spreadsheet terpusat untuk log transaksi penimbangan dan rekap volume sampah.",
-    //   },
-    // ],
+    gallery: [
+      {
+        src: "/projects/Kodular2.png",
+        caption:
+          "Arsitektur Kodular Blocks pada Menu Admin untuk sinkronisasi API Google Sheets, validasi sesi, dan navigasi transaksi.",
+      },
+      //   {
+      //     src: "/projects/rusdi-ledger.jpg",
+      //     caption: "Struktur tabel Spreadsheet terpusat untuk log transaksi penimbangan dan rekap volume sampah.",
+      //   },
+    ],
     problem:
       "Pencatatan setoran sampah, konversi berat ke saldo nasabah, dan rekapitulasi operasional bank sampah masih berjalan manual di buku catatan sehingga rawan selisih data dan lambat direkap saat pelaporan.",
     solution:
