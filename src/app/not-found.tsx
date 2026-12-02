@@ -1,32 +1,49 @@
 import Link from "next/link";
-import { ArrowLeft, Terminal } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <main className="min-h-screen flex items-center justify-center px-6 bg-slate-950 text-slate-200">
-      <div className="max-w-md w-full text-center p-8 rounded-2xl border border-slate-800 bg-slate-900/50">
-        <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 mb-6">
-          <Terminal className="w-6 h-6" />
+    <main className="flex min-h-screen items-center px-6 pb-20 pt-32">
+      <div className="mx-auto w-full max-w-6xl">
+        {/* Keluaran terminal: nyambung dengan gaya $ whoami dan tree di beranda */}
+        <div className="font-mono text-sm leading-7">
+          <p className="text-[var(--rain)]">
+            <span aria-hidden className="select-none text-[var(--bolt)]">
+              $
+            </span>{" "}
+            <span className="text-[var(--bone)]">cd halaman-yang-dituju</span>
+          </p>
+          <p className="text-[var(--bolt)]">
+            bash: cd: halaman-yang-dituju: No such file or directory
+          </p>
+          <p aria-hidden className="text-[var(--rain)]">
+            <span className="select-none text-[var(--bolt)]">$</span>
+            <span className="caret ml-2 inline-block h-4 w-2 translate-y-0.5 bg-[var(--bolt)]" />
+          </p>
         </div>
 
-        <p className="text-sm font-mono font-semibold text-cyan-400">
-          ERROR 404 // ROUTE_NOT_FOUND
-        </p>
-        <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-white">
-          Halaman Tidak Ditemukan
-        </h1>
-        <p className="mt-4 text-sm leading-6 text-slate-400">
-          Endpoint atau halaman yang kamu tuju tidak tersedia atau sudah
-          dipindahkan.
+        <p
+          aria-hidden
+          className="display mt-10 text-[clamp(5rem,18vw,13rem)] leading-[0.85] text-[var(--bone)]"
+        >
+          404
         </p>
 
-        <div className="mt-8">
+        <h1 className="display mt-6 text-2xl text-[var(--rain)] sm:text-3xl">
+          Halaman tidak ditemukan
+        </h1>
+        <p className="mt-4 max-w-xl text-xl leading-8 text-[var(--bone)]/85">
+          Alamat yang kamu tuju tidak tersedia atau sudah dipindahkan.
+        </p>
+
+        <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 text-lg">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-lg bg-cyan-500 text-slate-950 hover:bg-cyan-400 transition-colors"
+            className="bg-[var(--bolt)] px-5 py-2.5 text-base font-semibold text-[var(--squall)] transition-transform hover:-translate-y-0.5"
           >
-            <ArrowLeft className="w-4 h-4" />
-            Kembali ke Beranda
+            Kembali ke beranda
+          </Link>
+          <Link href="/#projects" className="mark">
+            Lihat studi kasus
           </Link>
         </div>
       </div>
