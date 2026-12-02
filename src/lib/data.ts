@@ -63,7 +63,7 @@ export const featuredProjects: Project[] = [
     role: "Mobile App & Data Flow Developer",
     timeline: "2024 • Abdidaya PPK Ormawa National Finalist",
     description:
-      "Aplikasi bank sampah digital berbasis Android yang lolos ke tahap final nasional Abdidaya PPK Ormawa 2024. Dibangun dengan Kodular dan Spreadsheet sebagai pusat pencatatan transaksi.",
+      "Aplikasi mobile Android (Rumah Sampah Digital) berbasis Kodular dan Spreadsheet yang dikembangkan sebagai salah satu luaran program bank sampah dan perencanaan desa bersih Tim HIMSIFOR di Desa Kolongan, Kec. Kombi (Finalis Nasional Abdidaya PPK Ormawa 2024).",
     techStack: ["Kodular", "Spreadsheet / Excel", "Block Logic", "Data Flow"],
     githubUrl: "https://github.com/TmpstLord/rusdi-waste-bank",
     featured: true,
@@ -276,13 +276,16 @@ export const experiences: Experience[] = [
   {
     id: "exp-2",
     period: "2024",
-    role: "National Finalist — Tim RUSDI",
+    role: "National Finalist — Tim HIMSIFOR",
     organization: "Abdidaya PPK Ormawa 2024",
     type: "Competition",
     description:
-      "Membangun aplikasi bank sampah digital RUSDI berbasis Kodular & Spreadsheet dan mempresentasikan arsitektur alur datanya di tingkat nasional.",
-    highlights: ["Kodular Mobile Logic", "Spreadsheet Data Architecture"],
-    proofUrl: "/credentials/finalis-abdidaya-rusdi.pdf",
+      "Berkontribusi dalam program pemberdayaan masyarakat dan perencanaan desa bersih berbasis bank sampah di Desa Kolongan, Kec. Kombi, Sulawesi Utara, dengan mengembangkan aplikasi RUSDI (Rumah Sampah Digital) berbasis Kodular & Spreadsheet sebagai salah satu luaran sistem pencatatan.",
+    highlights: [
+      "Community Empowerment (Desa Kolongan)",
+      "Kodular & Spreadsheet Digital Ledger",
+    ],
+    proofUrl: "/credentials/finalis-abdidaya-himsifor.pdf",
     proofLabel: "Lihat sertifikat nasional",
   },
   {
