@@ -113,12 +113,12 @@ export default function ContactSection() {
             Kirim pesan lewat formulir, atau hubungi langsung lewat email.
           </p>
 
-          <p className="mt-6 flex items-center gap-3 font-mono text-sm text-[var(--rain)]">
+          <p className="mt-6 flex items-start gap-3 font-mono text-sm text-[var(--rain)]">
             <span
               aria-hidden
-              className="h-2 w-2 shrink-0 rotate-45 bg-[var(--bolt)]"
+              className="mt-1.5 h-2 w-2 shrink-0 rotate-45 bg-[var(--bolt)]"
             />
-            Manado, Sulawesi Utara · terbuka untuk remote atau relokasi
+            Samarinda, Kaltim · remote atau relokasi
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4 text-lg">
