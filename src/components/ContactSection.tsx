@@ -4,18 +4,23 @@ import { useState, type FormEvent } from "react";
 import { Loader2 } from "lucide-react";
 import type { ContactMessageInput } from "@/lib/validations";
 
-// Ganti dengan alamat email aktif yang kamu gunakan untuk melamar kerja
+// Pastikan sama dengan email di halaman resume dan di formulir lamaran
 const CONTACT_EMAIL = "naldiregar.17@gmail.com";
+const GITHUB_URL = "https://github.com/TmpstLord";
+// Isi dengan URL profil LinkedIn-mu. Kalau dikosongkan, tautannya tidak ditampilkan.
+const LINKEDIN_URL = "";
 
 type FieldErrors = Partial<Record<keyof ContactMessageInput, string[]>>;
+type CopyState = "idle" | "copied" | "failed";
 
 const inputClass =
-  "w-full border-0 border-b border-[var(--line)] bg-transparent px-0 py-3 text-lg text-[var(--bone)] placeholder:text-[var(--rain)]/60 transition-colors focus:border-[var(--bolt)] focus:outline-none";
-const labelClass = "block text-sm text-[var(--rain)]";
+  "w-full border-0 border-b border-[var(--line)] bg-transparent px-0 py-3 text-lg text-[var(--bone)] placeholder:text-[var(--rain)]/75 transition-colors focus:border-[var(--bolt)] focus:outline-none";
+const labelClass =
+  "block font-mono text-xs uppercase tracking-wider text-[var(--rain)]";
 const errorClass = "mt-2 text-sm text-[#ff9d8a]";
 
 export default function ContactSection() {
-  const [copied, setCopied] = useState(false);
+  const [copyState, setCopyState] = useState<CopyState>("idle");
   const [formData, setFormData] = useState<ContactMessageInput>({
     name: "",
     email: "",
@@ -32,11 +37,12 @@ export default function ContactSection() {
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(CONTACT_EMAIL);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
+      setCopyState("copied");
     } catch (err) {
       console.error("Gagal menyalin email:", err);
+      setCopyState("failed");
     }
+    setTimeout(() => setCopyState("idle"), 2500);
   };
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -70,12 +76,19 @@ export default function ContactSection() {
     } catch {
       setSubmitStatus({
         type: "error",
-        text: "Gagal terhubung ke server. Silakan coba lagi.",
+        text: "Gagal terhubung ke server. Silakan coba lagi atau hubungi lewat email.",
       });
     } finally {
       setIsSubmitting(false);
     }
   };
+
+  const copyLabel =
+    copyState === "copied"
+      ? "Email tersalin"
+      : copyState === "failed"
+        ? `Salin manual: ${CONTACT_EMAIL}`
+        : `Salin ${CONTACT_EMAIL}`;
 
   return (
     <section
@@ -85,22 +98,36 @@ export default function ContactSection() {
       <div className="mx-auto grid max-w-6xl gap-16 px-6 lg:grid-cols-[2fr_3fr]">
         {/* Kiri: ajakan dan kontak langsung */}
         <div>
-          <h2 className="display text-5xl leading-none sm:text-6xl">
+          <p className="font-mono text-sm text-[var(--rain)]">
+            <span aria-hidden className="text-[var(--bolt)]">
+              $
+            </span>{" "}
+            contact --open
+          </p>
+          <h2 className="display mt-4 text-5xl leading-none sm:text-6xl">
             Tertarik berkolaborasi atau rekrutmen?
           </h2>
           <p className="mt-6 max-w-md text-lg leading-8 text-[var(--bone)]/85">
-            Saya terbuka untuk posisi Backend Engineer, Full-Stack Web
-            Developer, maupun Game Systems Developer. Kirim pesan lewat
-            formulir, atau hubungi langsung lewat email.
+            Saya terbuka untuk magang maupun posisi penuh waktu sebagai Backend
+            Engineer, Full-Stack Web Developer, atau Game Systems Developer.
+            Kirim pesan lewat formulir, atau hubungi langsung lewat email.
+          </p>
+
+          <p className="mt-6 flex items-center gap-3 font-mono text-sm text-[var(--rain)]">
+            <span
+              aria-hidden
+              className="h-2 w-2 shrink-0 rotate-45 bg-[var(--bolt)]"
+            />
+            Manado, Sulawesi Utara · terbuka untuk remote atau relokasi
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4 text-lg">
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="mark cursor-pointer"
+              className="mark cursor-pointer text-left"
             >
-              {copied ? "Email tersalin" : `Salin ${CONTACT_EMAIL}`}
+              {copyLabel}
             </button>
             <a href={`mailto:${CONTACT_EMAIL}`} className="mark">
               Buka aplikasi email
@@ -108,15 +135,29 @@ export default function ContactSection() {
           </div>
 
           <p className="mt-10 text-[var(--rain)]">
-            Atau lihat kode saya di{" "}
+            Atau lihat profil saya di{" "}
             <a
-              href="https://github.com/TmpstLord"
+              href={GITHUB_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="mark"
             >
               GitHub @TmpstLord
             </a>
+            {LINKEDIN_URL && (
+              <>
+                {" "}
+                dan{" "}
+                <a
+                  href={LINKEDIN_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mark"
+                >
+                  LinkedIn
+                </a>
+              </>
+            )}
           </p>
         </div>
 
@@ -130,15 +171,22 @@ export default function ContactSection() {
               <input
                 id="name"
                 type="text"
+                autoComplete="name"
                 placeholder="Nama Anda / Perusahaan"
                 value={formData.name}
                 onChange={(e) =>
                   setFormData({ ...formData, name: e.target.value })
                 }
+                aria-invalid={Boolean(fieldErrors.name?.[0])}
+                aria-describedby={
+                  fieldErrors.name?.[0] ? "name-error" : undefined
+                }
                 className={inputClass}
               />
               {fieldErrors.name?.[0] && (
-                <p className={errorClass}>{fieldErrors.name[0]}</p>
+                <p id="name-error" className={errorClass}>
+                  {fieldErrors.name[0]}
+                </p>
               )}
             </div>
             <div>
@@ -148,15 +196,22 @@ export default function ContactSection() {
               <input
                 id="email"
                 type="email"
+                autoComplete="email"
                 placeholder="nama@perusahaan.com"
                 value={formData.email}
                 onChange={(e) =>
                   setFormData({ ...formData, email: e.target.value })
                 }
+                aria-invalid={Boolean(fieldErrors.email?.[0])}
+                aria-describedby={
+                  fieldErrors.email?.[0] ? "email-error" : undefined
+                }
                 className={inputClass}
               />
               {fieldErrors.email?.[0] && (
-                <p className={errorClass}>{fieldErrors.email[0]}</p>
+                <p id="email-error" className={errorClass}>
+                  {fieldErrors.email[0]}
+                </p>
               )}
             </div>
           </div>
@@ -173,10 +228,16 @@ export default function ContactSection() {
               onChange={(e) =>
                 setFormData({ ...formData, subject: e.target.value })
               }
+              aria-invalid={Boolean(fieldErrors.subject?.[0])}
+              aria-describedby={
+                fieldErrors.subject?.[0] ? "subject-error" : undefined
+              }
               className={inputClass}
             />
             {fieldErrors.subject?.[0] && (
-              <p className={errorClass}>{fieldErrors.subject[0]}</p>
+              <p id="subject-error" className={errorClass}>
+                {fieldErrors.subject[0]}
+              </p>
             )}
           </div>
 
@@ -192,16 +253,22 @@ export default function ContactSection() {
               onChange={(e) =>
                 setFormData({ ...formData, message: e.target.value })
               }
+              aria-invalid={Boolean(fieldErrors.message?.[0])}
+              aria-describedby={
+                fieldErrors.message?.[0] ? "message-error" : undefined
+              }
               className={`${inputClass} resize-none`}
             />
             {fieldErrors.message?.[0] && (
-              <p className={errorClass}>{fieldErrors.message[0]}</p>
+              <p id="message-error" className={errorClass}>
+                {fieldErrors.message[0]}
+              </p>
             )}
           </div>
 
           {submitStatus && (
             <p
-              role="status"
+              role={submitStatus.type === "error" ? "alert" : "status"}
               className={`border-l-2 py-1 pl-4 ${
                 submitStatus.type === "success"
                   ? "border-[#8fd3a8] text-[#8fd3a8]"
@@ -215,6 +282,7 @@ export default function ContactSection() {
           <button
             type="submit"
             disabled={isSubmitting}
+            aria-busy={isSubmitting}
             className="ui inline-flex cursor-pointer items-center gap-2 bg-[var(--bolt)] px-6 py-3 text-lg font-semibold text-[var(--squall)] transition-transform hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
           >
             {isSubmitting ? (
